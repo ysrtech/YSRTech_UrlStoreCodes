@@ -60,3 +60,10 @@ them are neither redirected nor rewritten:
 ```
 
 OpenMage then serves them with the website's default store view.
+
+## Redirects of URL rewrites
+
+OpenMage's redirects for changed URL keys ("Create Permanent Redirect for URLs if URL Key
+Changed") and custom URL rewrites put the internal store code in the target
+(`/ss_fr/new-key.html`). The module rewrites `core/url_rewrite_request` so they go straight
+to the store view's URL (`/fr/new-key.html`, or no code for a store view without one).

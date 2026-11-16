@@ -9,7 +9,7 @@
 <config>
     <modules>
         <YSRTech_UrlStoreCodes>
-            <version>1.1.0</version>
+            <version>1.2.0</version>
         </YSRTech_UrlStoreCodes>
     </modules>
     <global>
@@ -20,6 +20,7 @@
             <core>
                 <rewrite>
                     <store>YSRTech_UrlStoreCodes_Model_Core_Store</store>
+                    <url_rewrite_request>YSRTech_UrlStoreCodes_Model_Core_Url_Rewrite_Request</url_rewrite_request>
                 </rewrite>
             </core>
         </models>
