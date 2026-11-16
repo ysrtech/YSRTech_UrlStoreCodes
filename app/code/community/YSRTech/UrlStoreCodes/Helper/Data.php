@@ -92,6 +92,29 @@ class YSRTech_UrlStoreCodes_Helper_Data extends Mage_Core_Helper_Abstract
         return $this->_websiteMaps[$websiteId];
     }
 
+    /**
+     * Paths served at the root of every domain, without a store code, e.g. robots.txt and
+     * sitemap.xml. Modules list them in config.xml as shell patterns:
+     * global/ysrtech_urlstorecodes/root_paths/<name>.
+     */
+    public function isRootPath($path)
+    {
+        $path = ltrim((string) $path, '/');
+        if ($path === '' || strpos($path, '/') !== false) {
+            return false;
+        }
+        $node = Mage::getConfig()->getNode('global/ysrtech_urlstorecodes/root_paths');
+        if (!$node) {
+            return false;
+        }
+        foreach ($node->children() as $pattern) {
+            if (fnmatch((string) $pattern, $path)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public function resetMaps()
     {
         $this->_websiteMaps = [];

@@ -142,6 +142,9 @@ class YSRTech_UrlStoreCodes_Model_Observer
         $pathInfo = '/' . ltrim(substr($requestUri, strlen($baseUrl)), '/');
         [$segment, $rest] = array_pad(explode('/', ltrim($pathInfo, '/'), 2), 2, '');
 
+        if ($helper->isRootPath($pathInfo)) {
+            return;   // robots.txt, sitemap.xml...: served at the root, no store code
+        }
         if ($segment !== '' && ($request->isDirectAccessFrontendName($segment) || $this->_isAdminFrontName($segment))) {
             return;
         }

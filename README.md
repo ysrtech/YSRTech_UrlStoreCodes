@@ -41,3 +41,22 @@ store view per website can leave its code out.
 
 (with this repository under "repositories"), then flush the cache. The install script adds
 `url_code`, `url_code_omit` and `former_url_codes` to `core_store`.
+
+## Files at the root of the domain
+
+Some files belong at the root of every domain, whatever the store code: `robots.txt`,
+`sitemap.xml`. A module lists them in its config.xml as shell patterns, and requests for
+them are neither redirected nor rewritten:
+
+```xml
+<global>
+    <ysrtech_urlstorecodes>
+        <root_paths>
+            <robots>robots.txt</robots>
+            <sitemap>sitemap*.xml</sitemap>
+        </root_paths>
+    </ysrtech_urlstorecodes>
+</global>
+```
+
+OpenMage then serves them with the website's default store view.

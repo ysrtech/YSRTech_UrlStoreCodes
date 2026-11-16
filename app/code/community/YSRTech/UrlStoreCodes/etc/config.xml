@@ -9,7 +9,7 @@
 <config>
     <modules>
         <YSRTech_UrlStoreCodes>
-            <version>1.0.0</version>
+            <version>1.1.0</version>
         </YSRTech_UrlStoreCodes>
     </modules>
     <global>
@@ -36,6 +36,11 @@
                 </setup>
             </ysrtech_urlstorecodes_setup>
         </resources>
+        <!-- Files served at the root of every domain without a store code (shell patterns).
+             Other modules add theirs, e.g. <robots>robots.txt</robots>. -->
+        <ysrtech_urlstorecodes>
+            <root_paths/>
+        </ysrtech_urlstorecodes>
         <events>
             <!-- validation of the URL codes when a store view is saved -->
             <store_save_before>
