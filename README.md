@@ -45,7 +45,8 @@ store view per website can leave its code out.
 ## Files at the root of the domain
 
 Some files belong at the root of every domain, whatever the store code: `robots.txt`,
-`sitemap.xml`. A module lists them in its config.xml as shell patterns, and requests for
+`sitemap.xml`, `.well-known/...`, API paths. Patterns may contain `/`; `*` matches any rest of
+the path (`api/*`). A module lists them in its config.xml as shell patterns, and requests for
 them are neither redirected nor rewritten:
 
 ```xml

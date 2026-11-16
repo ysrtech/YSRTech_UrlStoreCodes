@@ -93,14 +93,14 @@ class YSRTech_UrlStoreCodes_Helper_Data extends Mage_Core_Helper_Abstract
     }
 
     /**
-     * Paths served at the root of every domain, without a store code, e.g. robots.txt and
-     * sitemap.xml. Modules list them in config.xml as shell patterns:
-     * global/ysrtech_urlstorecodes/root_paths/<name>.
+     * Paths served at the root of every domain, without a store code, e.g. robots.txt,
+     * sitemap.xml, .well-known/ucp or api/* . Modules list them in config.xml as shell
+     * patterns (* also matches "/"): global/ysrtech_urlstorecodes/root_paths/<name>.
      */
     public function isRootPath($path)
     {
         $path = ltrim((string) $path, '/');
-        if ($path === '' || strpos($path, '/') !== false) {
+        if ($path === '') {
             return false;
         }
         $node = Mage::getConfig()->getNode('global/ysrtech_urlstorecodes/root_paths');
