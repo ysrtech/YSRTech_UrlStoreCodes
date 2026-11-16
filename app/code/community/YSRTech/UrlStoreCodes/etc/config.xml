@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<!--
+    YSRTech_UrlStoreCodes: the store code shown in URLs ("URL store code") is separate from the
+    store view's internal code and only needs to be unique within its website (e.g. /en/ and /fr/
+    on every website). One store view per website can leave the code out of its URLs. Former URL
+    codes answer with a permanent redirect to the current one.
+    Only active while "Add Store Code to Urls" (web/url/use_store) is on.
+-->
+<config>
+    <modules>
+        <YSRTech_UrlStoreCodes>
+            <version>1.0.0</version>
+        </YSRTech_UrlStoreCodes>
+    </modules>
+    <global>
+        <models>
+            <ysrtech_urlstorecodes>
+                <class>YSRTech_UrlStoreCodes_Model</class>
+            </ysrtech_urlstorecodes>
+            <core>
+                <rewrite>
+                    <store>YSRTech_UrlStoreCodes_Model_Core_Store</store>
+                </rewrite>
+            </core>
+        </models>
+        <helpers>
+            <ysrtech_urlstorecodes>
+                <class>YSRTech_UrlStoreCodes_Helper</class>
+            </ysrtech_urlstorecodes>
+        </helpers>
+        <resources>
+            <ysrtech_urlstorecodes_setup>
+                <setup>
+                    <module>YSRTech_UrlStoreCodes</module>
+                    <class>Mage_Core_Model_Resource_Setup</class>
+                </setup>
+            </ysrtech_urlstorecodes_setup>
+        </resources>
+        <events>
+            <!-- validation of the URL codes when a store view is saved -->
+            <store_save_before>
+                <observers>
+                    <ysrtech_urlstorecodes>
+                        <class>ysrtech_urlstorecodes/observer</class>
+                        <method>validateStore</method>
+                    </ysrtech_urlstorecodes>
+                </observers>
+            </store_save_before>
+            <!-- before the request is dispatched: URL code -> store view, redirects. A global
+                 event: frontend events are only loaded once a controller runs. Admin requests
+                 are left alone by the observer. -->
+            <controller_front_init_before>
+                <observers>
+                    <ysrtech_urlstorecodes>
+                        <class>ysrtech_urlstorecodes/observer</class>
+                        <method>resolveRequest</method>
+                    </ysrtech_urlstorecodes>
+                </observers>
+            </controller_front_init_before>
+        </events>
+    </global>
+    <frontend>
+        <translate>
+            <modules>
+                <YSRTech_UrlStoreCodes>
+                    <files>
+                        <default>YSRTech_UrlStoreCodes.csv</default>
+                    </files>
+                </YSRTech_UrlStoreCodes>
+            </modules>
+        </translate>
+    </frontend>
+    <adminhtml>
+        <events>
+            <adminhtml_store_edit_form_prepare_form>
+                <observers>
+                    <ysrtech_urlstorecodes>
+                        <class>ysrtech_urlstorecodes/observer</class>
+                        <method>addStoreFields</method>
+                    </ysrtech_urlstorecodes>
+                </observers>
+            </adminhtml_store_edit_form_prepare_form>
+        </events>
+        <translate>
+            <modules>
+                <YSRTech_UrlStoreCodes>
+                    <files>
+                        <default>YSRTech_UrlStoreCodes.csv</default>
+                    </files>
+                </YSRTech_UrlStoreCodes>
+            </modules>
+        </translate>
+    </adminhtml>
+</config>

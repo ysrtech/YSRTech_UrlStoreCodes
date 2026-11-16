@@ -1,0 +1,14 @@
+{
+    "name": "ysrtech/url-store-codes",
+    "description": "OpenMage: store codes in URLs that only need to be unique per website (e.g. /en/ and /fr/ on every website), store views without a code in their URLs, and permanent redirects from former URL codes.",
+    "type": "magento-module",
+    "license": "MIT",
+    "require": {
+        "magento-hackathon/magento-composer-installer": "*"
+    },
+    "extra": {
+        "map": [
+            ["app", "app"]
+        ]
+    }
+}

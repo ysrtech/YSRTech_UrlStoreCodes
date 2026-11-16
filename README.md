@@ -1,0 +1,43 @@
+# YSRTech_UrlStoreCodes
+
+OpenMage stores that show the store code in their URLs ("Add Store Code to Urls") need store
+codes that are unique across the whole installation, so two websites cannot both use `/en/`
+and `/fr/`. This module separates the code shown in URLs from the store view's internal code:
+
+| Store view field | What it does |
+|---|---|
+| **URL Store Code** | The code shown in URLs, e.g. `fr`. Unique within the website only. Empty: the store view code (unchanged behaviour). |
+| **Leave Code out of URLs** | No code in this store view's URLs (one store view per website), e.g. a website with one language. |
+| **Former URL Code** | Codes the store view used before, comma separated. Their URLs answer with a permanent redirect (301) to the same page with the current code. |
+
+The fields are in **System → Manage Stores → (store view)**.
+
+## How it works
+
+- Store codes stay as they are internally: configuration, cookies, `?___store=`, the API, cron
+  and the admin are unchanged.
+- Links: every URL OpenMage builds for a store view carries its URL code (or none).
+- Requests, for the website the request runs for (`MAGE_RUN_CODE` / `MAGE_RUN_TYPE`):
+  - `/<url code>/…` is served by that store view;
+  - `/<former url code>/…` redirects (301) to `/<url code>/…`;
+  - `/<internal code>/…` redirects (301) to `/<url code>/…` when the store view has another URL code;
+  - `/…` without a code is served by the store view that leaves its code out, if there is one;
+    otherwise it redirects (301) to the website's default store view (`/` → `/en/`,
+    `/checkout/cart/` → `/en/checkout/cart/`), so old links without a code keep working and the
+    home page has one address.
+- Only GET/HEAD requests are redirected; other requests to a former code are served directly.
+- Nothing changes while "Add Store Code to Urls" is off.
+
+## Validation when saving a store view
+
+Codes are lower-case letters, digits, `-` and `_`; they cannot be a storefront or admin front
+name, a direct-access name or one of the shop's folders/scripts (`media`, `skin`, `checkout`,
+`customer`, `api`, …); a URL code or former code cannot be used twice within a website; only one
+store view per website can leave its code out.
+
+## Install
+
+    composer require ysrtech/url-store-codes
+
+(with this repository under "repositories"), then flush the cache. The install script adds
+`url_code`, `url_code_omit` and `former_url_codes` to `core_store`.
