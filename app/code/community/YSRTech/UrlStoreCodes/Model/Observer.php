@@ -10,6 +10,10 @@
  *  /...  (no code)           -> the website's store view without a code, if it has one;
  *                               else 301 to the website's default store view (GET), as
  *                               served by it otherwise
+ *  /<other website's code>/... on a domain bound to a website (MAGE_RUN_CODE): 301 to the
+ *                               same path on that website's default store view; such a
+ *                               domain only serves its own website. Elsewhere OpenMage
+ *                               switches to the other website's store view, as before.
  *
  * The website is the one the request runs for (MAGE_RUN_CODE / MAGE_RUN_TYPE).
  */
@@ -178,7 +182,16 @@ class YSRTech_UrlStoreCodes_Model_Observer
             return;   // OpenMage serves internal codes itself
         }
         if ($this->_isInternalCodeElsewhere($segment)) {
-            return;   // another website's store view: OpenMage handles it as before
+            // another website's store view
+            $default = $this->_isWebsiteBoundRequest() ? $website->getDefaultStore() : null;
+            if ($default && $default->getIsActive() && isset($map['internal'][$default->getCode()])) {
+                // a domain bound to its website: this website's default store view, same path
+                if ($canRedirect) {
+                    $this->_redirect($default, $request, $rest, $query);
+                }
+                $this->_rewrite($request, $baseUrl . '/' . $default->getCode() . '/' . $rest . $query);
+            }
+            return;   // otherwise OpenMage switches to that store view, as before
         }
         if ($map['omit']) {
             $this->_rewrite($request, $baseUrl . '/' . $map['omit']->getCode() . $pathInfo . $query);
@@ -241,6 +254,15 @@ class YSRTech_UrlStoreCodes_Model_Observer
         } catch (Exception $e) {
             return null;
         }
+    }
+
+    /**
+     * The request runs for a website the web server or index.php set for its domain (MAGE_RUN_CODE),
+     * so the domain only serves that website.
+     */
+    protected function _isWebsiteBoundRequest()
+    {
+        return (string) ($_SERVER['MAGE_RUN_CODE'] ?? '') !== '';
     }
 
     /**

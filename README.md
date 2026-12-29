@@ -25,7 +25,12 @@ The fields are in **System → Manage Stores → (store view)**.
     otherwise it redirects (301) to the website's default store view (`/` → `/en/`,
     `/checkout/cart/` → `/en/checkout/cart/`), so old links without a code keep working and the
     home page has one address.
-- Only GET/HEAD requests are redirected; other requests to a former code are served directly.
+  - `/<another website's store code>/…`: on a domain bound to its website (`MAGE_RUN_CODE` set by
+    the web server or `index.php`), it redirects (301) to the same path on this website's default
+    store view, because such a domain only serves its own website. Without `MAGE_RUN_CODE`,
+    OpenMage switches to the other website's store view, as before.
+- Only GET/HEAD requests are redirected; other requests are served directly by the store view
+  they would be redirected to.
 - Nothing changes while "Add Store Code to Urls" is off.
 
 ## Validation when saving a store view
